@@ -60,7 +60,7 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
         form.reset({
             name: product.name,
             price: product.price,
-            category: product.category || 'Abarrotes',
+            category: product.category || CATEGORIES[0],
         });
     }
   }, [product, form]);
@@ -107,7 +107,7 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Categoría</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Selecciona una categoría" />

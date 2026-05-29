@@ -14,6 +14,7 @@ import { Download, Trash2, ChevronDown, ChevronRight } from 'lucide-react';
 import type { CompletedSale } from '@/lib/types';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
+import { CATEGORIES } from '@/lib/constants';
 
 interface SalesReportModalProps {
   isOpen: boolean;
@@ -48,7 +49,7 @@ function processSalesData(completedSales: CompletedSale[]) {
                 price: item.price,
                 quantity: item.quantity,
                 subtotal: item.subtotal,
-                category: item.category || 'Abarrotes'
+                category: item.category || CATEGORIES[0]
             };
         }
       });

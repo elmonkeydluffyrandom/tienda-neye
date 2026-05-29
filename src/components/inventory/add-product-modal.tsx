@@ -53,7 +53,7 @@ export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) 
     defaultValues: {
       name: '',
       price: 0,
-      category: 'Abarrotes',
+      category: CATEGORIES[0],
     },
   });
 
@@ -63,7 +63,11 @@ export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) 
         title: "Producto agregado",
         description: `"${values.name}" ha sido añadido al inventario.`,
     });
-    form.reset();
+    form.reset({
+      name: '',
+      price: 0,
+      category: CATEGORIES[0],
+    });
     onOpenChange(false);
   }
 
@@ -97,7 +101,7 @@ export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) 
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Categoría</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecciona una categoría" />
