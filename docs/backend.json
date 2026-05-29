@@ -12,13 +12,9 @@
         "price": {
           "type": "number",
           "description": "The price of the product."
-        },
-        "category": {
-          "type": "string",
-          "description": "The category of the product."
         }
       },
-      "required": ["name", "price", "category"]
+      "required": ["name", "price"]
     },
     "saleItem": {
       "title": "Sale Item",
@@ -39,12 +35,9 @@
         },
         "subtotal": {
           "type": "number"
-        },
-        "category": {
-          "type": "string"
         }
       },
-      "required": ["productId", "name", "price", "quantity", "subtotal", "category"]
+      "required": ["productId", "name", "price", "quantity", "subtotal"]
     },
     "completedSale": {
       "title": "Completed Sale",

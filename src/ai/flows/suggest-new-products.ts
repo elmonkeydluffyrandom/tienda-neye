@@ -12,7 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SuggestNewProductsInputSchema = z.object({
-  currentInventory: z.string().describe('A list of the store\'s current inventory, including names, prices, and categories.'),
+  currentInventory: z.string().describe('A list of the store\'s current inventory, including names and prices.'),
   salesData: z.string().describe('A summary of recent sales data, including products sold and quantities.'),
 });
 export type SuggestNewProductsInput = z.infer<typeof SuggestNewProductsInputSchema>;

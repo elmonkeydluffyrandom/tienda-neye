@@ -8,10 +8,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Download, Trash2 } from 'lucide-react';
-import { CATEGORIES } from '@/lib/constants';
 import type { CompletedSale } from '@/lib/types';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 
@@ -27,32 +25,16 @@ type AggregatedItem = {
     subtotal: number;
 }
 
-type SalesByCategory = {
-    [category: string]: {
-        total: number;
-        quantity: number;
-        items: { [productId: string]: AggregatedItem };
-    }
-}
-
 function processSalesData(completedSales: CompletedSale[]) {
-    const data: SalesByCategory = CATEGORIES.reduce((acc, cat) => ({ ...acc, [cat]: { total: 0, quantity: 0, items: {} } }), {});
+    const itemsMap: { [productId: string]: AggregatedItem } = {};
 
     completedSales.forEach(sale => {
       sale.items.forEach(item => {
-        const category = item.category || 'Otros';
-        if (!data[category]) {
-          data[category] = { total: 0, quantity: 0, items: {} };
-        }
-        
-        data[category].total += item.subtotal;
-        data[category].quantity += item.quantity;
-        
-        if (data[category].items[item.productId]) {
-            data[category].items[item.productId].quantity += item.quantity;
-            data[category].items[item.productId].subtotal += item.subtotal;
+        if (itemsMap[item.productId]) {
+            itemsMap[item.productId].quantity += item.quantity;
+            itemsMap[item.productId].subtotal += item.subtotal;
         } else {
-            data[category].items[item.productId] = {
+            itemsMap[item.productId] = {
                 name: item.name,
                 price: item.price,
                 quantity: item.quantity,
@@ -62,18 +44,10 @@ function processSalesData(completedSales: CompletedSale[]) {
       });
     });
 
-    const totalSales = Object.values(data).reduce((sum, cat) => sum + cat.total, 0);
-    
-    const sortedCategories = Object.entries(data)
-        .filter(([, {total}]) => total > 0)
-        .sort(([, a], [, b]) => b.total - a.total)
-        .map(([category, details]) => ({
-            category,
-            ...details,
-            items: Object.values(details.items).sort((a,b) => b.quantity - a.quantity)
-        }));
+    const totalSales = Object.values(itemsMap).reduce((sum, item) => sum + item.subtotal, 0);
+    const sortedItems = Object.values(itemsMap).sort((a, b) => b.subtotal - a.subtotal);
 
-    return { totalSales, sortedCategories };
+    return { totalSales, sortedItems };
 }
 
 
@@ -93,32 +67,19 @@ export function SalesReportModal({ isOpen, onOpenChange }: SalesReportModalProps
     doc.setFontSize(14);
     doc.text(`Venta Total: $${reportData.totalSales.toFixed(2)}`, 14, 40);
 
-    const tableData = reportData.sortedCategories.flatMap(categoryData => {
-        const categoryRow = [
-            { content: categoryData.category, colSpan: 4, styles: { fontStyle: 'bold' } }
-        ];
-        const itemRows = categoryData.items.map(item => [
-            `  - ${item.name}`,
-            `$${item.price.toFixed(2)}`,
-            item.quantity,
-            `$${item.subtotal.toFixed(2)}`
-        ]);
-        return [categoryRow, ...itemRows];
-    });
+    const tableData = reportData.sortedItems.map(item => [
+        item.name,
+        `$${item.price.toFixed(2)}`,
+        item.quantity,
+        `$${item.subtotal.toFixed(2)}`
+    ]);
 
     autoTable(doc, {
         startY: 50,
-        head: [['Categoría / Producto', 'Precio Unit.', 'Artículos Vendidos', 'Total de Ventas']],
+        head: [['Producto', 'Precio Unit.', 'Cant. Vendida', 'Total']],
         body: tableData,
         theme: 'striped',
         headStyles: { fillColor: [36, 56, 99] }, // Primary color
-        didDrawCell: (data) => {
-            if (data.row.raw && Array.isArray(data.row.raw) && (data.row.raw[0] as any).styles?.fontStyle === 'bold') {
-                if (data.cell.styles.fillColor) {
-                  doc.setFillColor(241, 245, 249); // Secondary color
-                }
-            }
-        }
     });
 
     doc.save(`reporte-ventas-${format(new Date(), 'yyyy-MM-dd')}.pdf`);
@@ -131,11 +92,11 @@ export function SalesReportModal({ isOpen, onOpenChange }: SalesReportModalProps
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl">
+      <DialogContent className="max-w-4xl">
         <DialogHeader>
           <DialogTitle>Reporte de Ventas</DialogTitle>
           <DialogDescription>
-            Resumen de ventas por categoría con desglose de productos.
+            Resumen de productos vendidos y total recaudado.
           </DialogDescription>
         </DialogHeader>
         
@@ -149,45 +110,28 @@ export function SalesReportModal({ isOpen, onOpenChange }: SalesReportModalProps
               </CardHeader>
             </Card>
             <ScrollArea className="h-[55vh]">
-              <Accordion type="multiple" className="w-full">
-                {reportData.sortedCategories.map(({ category, total, quantity, items }) => (
-                  <AccordionItem value={category} key={category}>
-                    <AccordionTrigger>
-                      <div className="flex justify-between w-full pr-4">
-                        <span className="font-bold">{category}</span>
-                        <div className="flex gap-8 text-right">
-                           <span>{quantity} artículos</span>
-                           <span className="font-semibold">${total.toFixed(2)}</span>
-                        </div>
-                      </div>
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <Table>
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead className='pl-8'>Producto</TableHead>
-                            <TableHead className="text-right">Precio Unit.</TableHead>
-                            <TableHead className="text-right">Cantidad</TableHead>
-                            <TableHead className="text-right">Subtotal</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {items.map(item => (
-                            <TableRow key={item.name}>
-                              <TableCell className="pl-8">{item.name}</TableCell>
-                              <TableCell className="text-right">${item.price.toFixed(2)}</TableCell>
-                              <TableCell className="text-right">{item.quantity}</TableCell>
-                              <TableCell className="text-right">${item.subtotal.toFixed(2)}</TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                        <TableHead>Producto</TableHead>
+                        <TableHead className="text-right">Precio Unit.</TableHead>
+                        <TableHead className="text-right">Cant. Vendida</TableHead>
+                        <TableHead className="text-right">Total</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {reportData.sortedItems.map(item => (
+                        <TableRow key={item.name}>
+                            <TableCell className="font-medium">{item.name}</TableCell>
+                            <TableCell className="text-right">${item.price.toFixed(2)}</TableCell>
+                            <TableCell className="text-right">{item.quantity}</TableCell>
+                            <TableCell className="text-right">${item.subtotal.toFixed(2)}</TableCell>
+                        </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
             </ScrollArea>
-             <DialogFooter className='items-center justify-between w-full'>
+             <DialogFooter className='items-center justify-between w-full flex-row gap-2'>
                 <AlertDialog open={isAlertOpen} onOpenChange={setAlertOpen}>
                     <AlertDialogTrigger asChild>
                         <Button variant="destructive">

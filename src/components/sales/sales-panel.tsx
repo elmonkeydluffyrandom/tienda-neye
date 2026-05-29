@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
-// Helper function to remove accents
 const normalizeString = (str: string) => {
     if (!str) return '';
     return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -23,7 +22,6 @@ export function SalesPanel() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    // When the sale is cleared, reset the local state of this panel
     if (saleItems.length === 0) {
       resetSearch();
     }
@@ -35,15 +33,13 @@ export function SalesPanel() {
     const normalizedQuery = normalizeString(searchQuery);
     
     return inventory.filter(product =>
-      normalizeString(product.name).startsWith(normalizedQuery)
+      normalizeString(product.name).includes(normalizedQuery)
     ).slice(0, 10);
   }, [searchQuery, inventory, selectedProduct]);
 
   const handleSelectProduct = (product: Product) => {
     setSelectedProduct(product);
     setSearchQuery(product.name);
-    // Move focus back to the quantity logic or add button if desired
-    // For now, it just closes the popover by setting selectedProduct
   };
 
   const handleAddToSale = () => {
@@ -138,7 +134,7 @@ export function SalesPanel() {
                         >
                             <div className='flex flex-col items-start'>
                                 <div>{product.name}</div>
-                                <div className='text-xs text-muted-foreground'>${product.price.toFixed(2)} - {product.category}</div>
+                                <div className='text-xs text-muted-foreground'>${product.price.toFixed(2)}</div>
                             </div>
                         </Button>
                         ))}

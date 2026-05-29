@@ -1,1 +1,1 @@
-export const CATEGORIES = ['Abarrotes', 'Papelería', 'Gasolina', 'Otros'];
+export const CATEGORIES = []; // Ya no se utilizan categorías

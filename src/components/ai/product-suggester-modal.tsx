@@ -30,10 +30,10 @@ export function ProductSuggesterModal({ isOpen, onOpenChange }: ProductSuggester
     setIsLoading(true);
     setSuggestions(null);
     try {
-      const inventoryList = inventory.map(p => `- ${p.name} (Categoría: ${p.category})`).join('\n');
+      const inventoryList = inventory.map(p => `- ${p.name} ($${p.price.toFixed(2)})`).join('\n');
       const result = await suggestNewProducts({
         currentInventory: inventoryList,
-        salesData: 'No hay datos de ventas recientes disponibles. Basar sugerencias en el inventario actual y productos populares relacionados.',
+        salesData: 'No hay datos de ventas recientes detallados. Basar sugerencias en el inventario actual y productos populares relacionados.',
       });
       setSuggestions(result.suggestedProducts);
     } catch (error) {

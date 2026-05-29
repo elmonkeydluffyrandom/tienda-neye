@@ -37,7 +37,6 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-// Hook auxiliar para suscripciones
 function useFirestoreSubscription<T>(
     firestore: Firestore | undefined,
     collectionName: string,
@@ -45,8 +44,6 @@ function useFirestoreSubscription<T>(
     orderField: string,
     orderDirection: 'asc' | 'desc' = 'asc'
 ) {
-    const { toast } = useToast();
-
     useEffect(() => {
         if (!firestore) return;
 
@@ -56,7 +53,6 @@ function useFirestoreSubscription<T>(
         const unsubscribe = onSnapshot(q, (snapshot) => {
             const data = snapshot.docs.map(doc => {
                 const docData = doc.data();
-                // Manejo especial para fechas de Firebase
                 if (docData.date && typeof docData.date.toDate === 'function') {
                     return {
                         id: doc.id,
@@ -72,9 +68,8 @@ function useFirestoreSubscription<T>(
         });
 
         return () => unsubscribe();
-    }, [firestore, collectionName, callback, orderField, orderDirection, toast]);
+    }, [firestore, collectionName, callback, orderField, orderDirection]);
 }
-
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast()
@@ -117,11 +112,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const productRef = doc(firestore, 'inventory', id);
     try {
       await updateDoc(productRef, productData);
-      // Actualización optimista local
       setSaleItems(prevItems => {
           const newItems = prevItems.map(item =>
               item.productId === id
-              ? { ...item, name: updatedProduct.name, price: updatedProduct.price, category: updatedProduct.category, subtotal: updatedProduct.price * item.quantity }
+              ? { ...item, name: updatedProduct.name, price: updatedProduct.price, subtotal: updatedProduct.price * item.quantity }
               : item
           );
           return newItems;
@@ -152,7 +146,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [firestore, toast]);
 
-
   const addItemToSale = useCallback((product: Product, quantity: number) => {
     setSaleItems(prevItems => {
       const existingItem = prevItems.find(item => item.productId === product.id);
@@ -169,7 +162,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
           price: product.price,
           quantity,
           subtotal: product.price * quantity,
-          category: product.category,
         }];
       }
     });
@@ -197,11 +189,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSaleItems([]);
   }, []);
 
-  // --- AQUÍ ESTÁ LA SOLUCIÓN DEL BLOQUEO ---
   const completeAndResetSale = useCallback(async () => {
     if (saleItems.length === 0) return;
     
-    // 1. Clonar datos importantes
     const itemsToSave = [...saleItems];
     const totalToSave = saleItems.reduce((sum, item) => sum + item.subtotal, 0);
     
@@ -211,8 +201,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         total: totalToSave,
     };
 
-    // 2. ¡LIMPIEZA INMEDIATA! (Esto destraba la UI)
-    // No usamos 'await' aquí, limpiamos el estado visual ya.
     clearSale(); 
     
     toast({
@@ -221,9 +209,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         duration: 1500,
     });
 
-    // 3. Enviar a Firebase en "segundo plano"
-    // Fíjate que NO hay un 'await' antes de addDoc.
-    // Esto permite que el código siga corriendo aunque no haya internet.
     if (firestore) {
         addDoc(collection(firestore, 'completedSales'), newSale)
             .catch((error) => {
@@ -256,7 +241,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
             });
         }
     }, [firestore, toast]);
-
 
   const value = {
     inventory,

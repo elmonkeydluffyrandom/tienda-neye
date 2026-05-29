@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
 import { useAppContext } from '@/contexts/app-context';
-import { CATEGORIES } from '@/lib/constants';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -24,13 +23,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 
 interface AddProductModalProps {
@@ -41,7 +33,6 @@ interface AddProductModalProps {
 const productSchema = z.object({
   name: z.string().min(3, 'El nombre debe tener al menos 3 caracteres.'),
   price: z.coerce.number().positive('El precio debe ser un número positivo.'),
-  category: z.string().min(1, 'Debes seleccionar una categoría.'),
 });
 
 export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) {
@@ -52,7 +43,6 @@ export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) 
     defaultValues: {
       name: '',
       price: 0,
-      category: '',
     },
   });
 
@@ -99,30 +89,6 @@ export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) 
                   <FormControl>
                     <Input type="number" step="0.01" {...field} />
                   </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="category"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Categoría</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecciona una categoría" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {CATEGORIES.map(category => (
-                        <SelectItem key={category} value={category}>
-                          {category}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
