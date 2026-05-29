@@ -87,7 +87,7 @@ export function SalesReportModal({ isOpen, onOpenChange }: SalesReportModalProps
     const today = format(new Date(), 'dd/MM/yyyy');
     
     doc.setFontSize(20);
-    doc.text('Tienda "Dios Proveerá"', 14, 22);
+    doc.text('Tienda "Neye"', 14, 22);
     doc.setFontSize(12);
     doc.text(`Reporte de Ventas - ${today}`, 14, 30);
     doc.setFontSize(14);

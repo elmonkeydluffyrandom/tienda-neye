@@ -1,11 +1,11 @@
 {
-  "name": "Tienda Dios Proveerá",
-  "short_name": "TiendaPWA",
-  "description": "Aplicación de punto de venta offline para pequeñas tiendas.",
+  "name": "Tienda Neye",
+  "short_name": "Neye",
+  "description": "Punto de Venta Offline para pequeñas tiendas",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#A7D1AB",
+  "background_color": "#f8fafc",
+  "theme_color": "#243863",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",

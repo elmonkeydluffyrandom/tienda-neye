@@ -65,7 +65,7 @@ export function InventoryModal({ isOpen, onOpenChange }: InventoryModalProps) {
     const today = format(new Date(), 'dd/MM/yyyy');
     
     doc.setFontSize(20);
-    doc.text('Inventario - Dios Proveerá', 14, 22);
+    doc.text('Inventario - Neye', 14, 22);
     doc.setFontSize(12);
     doc.text(`Fecha: ${today}`, 14, 30);
     

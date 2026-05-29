@@ -9,7 +9,7 @@ import { PwaManager } from '@/components/pwa-manager';
 
 
 export const metadata: Metadata = {
-  title: 'Tienda "Dios Proveerá"',
+  title: 'Tienda "Neye"',
   description: 'Aplicación de punto de venta offline para pequeñas tiendas.',
   viewport: 'width=device-width, initial-scale=1',
   manifest: '/manifest.json',

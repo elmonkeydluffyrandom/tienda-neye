@@ -43,7 +43,7 @@ export function AppHeader() {
           <div className="flex items-center gap-2">
             <ShoppingBasket className="h-7 w-7" />
             <h1 className="text-xl font-bold tracking-tight font-headline">
-              Tienda "Dios Proveerá"
+              Tienda "Neye"
             </h1>
           </div>
           {/* Desktop Menu */}
