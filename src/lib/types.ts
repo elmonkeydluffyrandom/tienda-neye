@@ -1,7 +1,9 @@
+
 export interface Product {
   id: string;
   name: string;
   price: number;
+  category: string;
 }
 
 export interface SaleItem {
@@ -10,6 +12,7 @@ export interface SaleItem {
   price: number;
   quantity: number;
   subtotal: number;
+  category: string;
 }
 
 export interface CompletedSale {

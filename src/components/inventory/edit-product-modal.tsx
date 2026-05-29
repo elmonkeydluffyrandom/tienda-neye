@@ -1,3 +1,4 @@
+
 'use client';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -6,6 +7,7 @@ import { z } from 'zod';
 
 import { useAppContext } from '@/contexts/app-context';
 import type { Product } from '@/lib/types';
+import { CATEGORIES } from '@/lib/constants';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -25,6 +27,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 
 interface EditProductModalProps {
@@ -36,6 +45,7 @@ interface EditProductModalProps {
 const productSchema = z.object({
   name: z.string().min(3, 'El nombre debe tener al menos 3 caracteres.'),
   price: z.coerce.number().positive('El precio debe ser un número positivo.'),
+  category: z.string().min(1, 'Selecciona una categoría.'),
 });
 
 export function EditProductModal({ product, isOpen, onOpenChange }: EditProductModalProps) {
@@ -50,6 +60,7 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
         form.reset({
             name: product.name,
             price: product.price,
+            category: product.category || 'Abarrotes',
         });
     }
   }, [product, form]);
@@ -71,7 +82,7 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
         <DialogHeader>
           <DialogTitle>Editar Producto</DialogTitle>
           <DialogDescription>
-            Modifica la información del producto.
+            Modifica la información del producto en Neye.
           </DialogDescription>
         </DialogHeader>
         {product && (
@@ -89,6 +100,30 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
                     <FormMessage />
                     </FormItem>
                 )}
+                />
+                <FormField
+                  control={form.control}
+                  name="category"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Categoría</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecciona una categoría" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {CATEGORIES.map((cat) => (
+                            <SelectItem key={cat} value={cat}>
+                              {cat}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
                 <FormField
                 control={form.control}

@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "product": {
@@ -12,9 +13,13 @@
         "price": {
           "type": "number",
           "description": "The price of the product."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category the product belongs to (e.g., Abarrotes, Refrescos, Dulces)."
         }
       },
-      "required": ["name", "price"]
+      "required": ["name", "price", "category"]
     },
     "saleItem": {
       "title": "Sale Item",
@@ -35,9 +40,12 @@
         },
         "subtotal": {
           "type": "number"
+        },
+        "category": {
+          "type": "string"
         }
       },
-      "required": ["productId", "name", "price", "quantity", "subtotal"]
+      "required": ["productId", "name", "price", "quantity", "subtotal", "category"]
     },
     "completedSale": {
       "title": "Completed Sale",

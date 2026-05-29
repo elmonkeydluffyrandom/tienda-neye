@@ -1,3 +1,4 @@
+
 'use client';
 import React, { useState, useMemo } from 'react';
 import { jsPDF } from 'jspdf';
@@ -51,18 +52,19 @@ export function InventoryModal({ isOpen, onOpenChange }: InventoryModalProps) {
     
     const tableData = inventory.map(product => [
       product.name,
+      product.category || 'Sin Categoría',
       `$${product.price.toFixed(2)}`
     ]);
 
     autoTable(doc, {
       startY: 40,
-      head: [['Producto', 'Precio']],
+      head: [['Producto', 'Categoría', 'Precio']],
       body: tableData,
       theme: 'striped',
       headStyles: { fillColor: [36, 56, 99] },
     });
 
-    doc.save(`inventario-${format(new Date(), 'yyyy-MM-dd')}.pdf`);
+    doc.save(`inventario-neye-${format(new Date(), 'yyyy-MM-dd')}.pdf`);
   };
 
 
@@ -73,7 +75,7 @@ export function InventoryModal({ isOpen, onOpenChange }: InventoryModalProps) {
         <DialogHeader>
           <DialogTitle>Inventario de Productos</DialogTitle>
           <DialogDescription>
-            Aquí puedes ver, editar y eliminar los productos disponibles en la tienda.
+            Aquí puedes ver, editar y eliminar los productos de Neye.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col md:flex-row gap-4">
@@ -96,6 +98,7 @@ export function InventoryModal({ isOpen, onOpenChange }: InventoryModalProps) {
             <TableHeader className='sticky top-0 bg-card z-10'>
               <TableRow>
                 <TableHead>Nombre</TableHead>
+                <TableHead>Categoría</TableHead>
                 <TableHead className="text-right">Precio</TableHead>
                 <TableHead className="w-16 text-center">Acciones</TableHead>
               </TableRow>
@@ -105,6 +108,7 @@ export function InventoryModal({ isOpen, onOpenChange }: InventoryModalProps) {
                 filteredInventory.map(product => (
                   <TableRow key={product.id}>
                     <TableCell className="font-medium">{product.name}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{product.category}</TableCell>
                     <TableCell className="text-right">${product.price.toFixed(2)}</TableCell>
                     <TableCell className="text-center">
                         <DropdownMenu>
@@ -129,7 +133,7 @@ export function InventoryModal({ isOpen, onOpenChange }: InventoryModalProps) {
                 ))
               ) : (
                  <TableRow>
-                  <TableCell colSpan={3} className="text-center h-24">
+                  <TableCell colSpan={4} className="text-center h-24">
                     No se encontraron productos o el inventario está vacío.
                   </TableCell>
                 </TableRow>
