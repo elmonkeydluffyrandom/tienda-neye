@@ -1,11 +1,12 @@
-
 'use client';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
 import { useAppContext } from '@/contexts/app-context';
-import { CATEGORIES } from '@/lib/constants';
+
+// IMPORTACIÓN ELIMINADA: Ya no dependemos de constants.ts
+// import { CATEGORIES } from '@/lib/constants';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -33,6 +34,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+
+// NUEVO: Definimos tus categorías estrictamente aquí.
+const CATEGORIES = ['Abarrotes', 'Refrescos', 'Dulces'];
 
 interface AddProductModalProps {
   isOpen: boolean;
