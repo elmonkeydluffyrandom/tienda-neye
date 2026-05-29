@@ -80,13 +80,13 @@
       "schema": {
         "$ref": "#/entities/product"
       },
-      "description": "Stores all products in the inventory."
+      "description": "Stores all products in the inventory of Neye."
     },
     "/completedSales/{saleId}": {
       "schema": {
         "$ref": "#/entities/completedSale"
       },
-      "description": "Stores all completed sale records."
+      "description": "Stores all completed sale records for Neye."
     }
   }
 }

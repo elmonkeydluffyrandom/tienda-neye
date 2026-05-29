@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { ShoppingBasket, Boxes, PlusCircle, RotateCw, BarChart3, Menu } from 'lucide-react';
@@ -38,7 +39,7 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b bg-primary text-primary-foreground">
+      <header className="sticky top-0 z-40 w-full border-b bg-primary text-primary-foreground shadow-md">
         <div className="container flex items-center justify-between h-16 max-w-7xl mx-auto px-4">
           <div className="flex items-center gap-2">
             <ShoppingBasket className="h-7 w-7" />
@@ -48,15 +49,15 @@ export function AppHeader() {
           </div>
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => clearSale()}>
+            <Button variant="ghost" size="sm" onClick={() => clearSale()} className="hover:bg-primary-foreground/10">
                 <RotateCw className="mr-2 h-4 w-4" />
                 Nueva Venta
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => setReportOpen(true)}>
+            <Button variant="ghost" size="sm" onClick={() => setReportOpen(true)} className="hover:bg-primary-foreground/10">
               <BarChart3 className="mr-2 h-4 w-4" />
               Ver Reporte
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => setInventoryOpen(true)}>
+            <Button variant="ghost" size="sm" onClick={() => setInventoryOpen(true)} className="hover:bg-primary-foreground/10">
               <Boxes className="mr-2 h-4 w-4" />
               Inventario
             </Button>
