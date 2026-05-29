@@ -71,7 +71,7 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
     updateProduct({ ...product, ...values });
     toast({
         title: "Producto actualizado",
-        description: `"${values.name}" ha sido modificado.`,
+        description: `"${values.name}" ha sido modificado en Neye.`,
     });
     onOpenChange(false);
   }

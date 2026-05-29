@@ -61,7 +61,7 @@ export function AddProductModal({ isOpen, onOpenChange }: AddProductModalProps) 
     addProduct(values);
     toast({
         title: "Producto agregado",
-        description: `"${values.name}" ha sido añadido al inventario.`,
+        description: `"${values.name}" ha sido añadido al inventario de Neye.`,
     });
     form.reset({
       name: '',

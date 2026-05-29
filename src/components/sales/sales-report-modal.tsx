@@ -59,11 +59,12 @@ function processSalesData(completedSales: CompletedSale[]) {
     
     const categoriesMap: { [cat: string]: CategorySummary } = {};
     Object.values(itemsMap).forEach(item => {
-        if (!categoriesMap[item.category]) {
-            categoriesMap[item.category] = { name: item.category, total: 0, items: [] };
+        const cat = item.category || CATEGORIES[0];
+        if (!categoriesMap[cat]) {
+            categoriesMap[cat] = { name: cat, total: 0, items: [] };
         }
-        categoriesMap[item.category].total += item.subtotal;
-        categoriesMap[item.category].items.push(item);
+        categoriesMap[cat].total += item.subtotal;
+        categoriesMap[cat].items.push(item);
     });
 
     const sortedCategories = Object.values(categoriesMap).sort((a, b) => b.total - a.total);
@@ -97,6 +98,11 @@ export function SalesReportModal({ isOpen, onOpenChange }: SalesReportModalProps
     let startY = 50;
 
     reportData.sortedCategories.forEach(cat => {
+        if (doc.internal.pageSize.getHeight() - startY < 40) {
+            doc.addPage();
+            startY = 20;
+        }
+        
         doc.setFontSize(12);
         doc.text(`Categoría: ${cat.name} - Total: $${cat.total.toFixed(2)}`, 14, startY);
         

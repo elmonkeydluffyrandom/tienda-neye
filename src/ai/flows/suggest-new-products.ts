@@ -1,9 +1,10 @@
+
 'use server';
 
 /**
- * @fileOverview An AI agent that suggests new products for the store owner to stock.
+ * @fileOverview An AI agent that suggests new products for Neye store.
  *
- * - suggestNewProducts - A function that suggests new products based on current inventory and sales data.
+ * - suggestNewProducts - A function that suggests new products based on current inventory.
  * - SuggestNewProductsInput - The input type for the suggestNewProducts function.
  * - SuggestNewProductsOutput - The return type for the suggestNewProducts function.
  */
@@ -12,13 +13,13 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SuggestNewProductsInputSchema = z.object({
-  currentInventory: z.string().describe('A list of the store\'s current inventory, including names and prices.'),
-  salesData: z.string().describe('A summary of recent sales data, including products sold and quantities.'),
+  currentInventory: z.string().describe('A list of the store\'s current inventory, including names, prices and categories.'),
+  salesData: z.string().describe('A summary of recent sales data.'),
 });
 export type SuggestNewProductsInput = z.infer<typeof SuggestNewProductsInputSchema>;
 
 const SuggestNewProductsOutputSchema = z.object({
-  suggestedProducts: z.string().describe('A list of suggested new products to stock, based on the current inventory and sales data.'),
+  suggestedProducts: z.string().describe('A list of suggested new products to stock for Neye.'),
 });
 export type SuggestNewProductsOutput = z.infer<typeof SuggestNewProductsOutputSchema>;
 
@@ -30,17 +31,19 @@ const prompt = ai.definePrompt({
   name: 'suggestNewProductsPrompt',
   input: {schema: SuggestNewProductsInputSchema},
   output: {schema: SuggestNewProductsOutputSchema},
-  prompt: `You are a helpful assistant to a store owner, suggesting new products they might want to stock in their store to increase sales and customer satisfaction.
+  prompt: `Eres un asistente experto para el dueño de la tienda "Neye". 
+  Tu tarea es sugerir nuevos productos para las categorías existentes: Abarrotes, Refrescos y Dulces.
 
-  Consider the store\'s current inventory and recent sales data when making your suggestions. If the provided sales data is empty, suggest popular products based on the provided inventory.
+  Inventario Actual: {{{currentInventory}}}
+  Datos de Ventas: {{{salesData}}}
 
-  Current Inventory: {{{currentInventory}}}
-  Sales Data: {{{salesData}}}
-
-  Based on this information, what new products should the store owner consider stocking? Explain why these products would be a good addition to the store\'s inventory.
-  Return the suggested products in the following format:
-  Product: [product name]
-  Reason: [why this product is suggested]
+  Basado en esta información, ¿qué nuevos productos debería considerar el dueño para aumentar sus ventas?
+  Explica por qué cada producto sugerido encajaría bien en las categorías de Abarrotes, Refrescos o Dulces.
+  
+  Retorna las sugerencias en este formato:
+  Producto: [nombre del producto]
+  Categoría: [Abarrotes/Refrescos/Dulces]
+  Razón: [por qué se sugiere]
 `,
 });
 

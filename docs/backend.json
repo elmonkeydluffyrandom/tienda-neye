@@ -3,7 +3,7 @@
   "entities": {
     "product": {
       "title": "Product",
-      "description": "Represents a product in the inventory.",
+      "description": "Represents a product in the inventory of Neye.",
       "type": "object",
       "properties": {
         "name": {
@@ -16,7 +16,8 @@
         },
         "category": {
           "type": "string",
-          "description": "The category the product belongs to (e.g., Abarrotes, Refrescos, Dulces)."
+          "description": "The category (Abarrotes, Refrescos, Dulces).",
+          "enum": ["Abarrotes", "Refrescos", "Dulces"]
         }
       },
       "required": ["name", "price", "category"]
