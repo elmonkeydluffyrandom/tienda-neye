@@ -84,7 +84,7 @@ export function EditProductModal({ product, isOpen, onOpenChange }: EditProductM
                     <FormItem>
                     <FormLabel>Nombre del Producto</FormLabel>
                     <FormControl>
-                        <Input placeholder="Ej: Goma de borrar" {...field} />
+                        <Input placeholder="Ej: Jabón de barra" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
